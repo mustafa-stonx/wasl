@@ -31,11 +31,8 @@ class AcrossTest : TestPhones() {
             if (role == "call") {
                 val id = SecretKey.fromBytes(secret.hexBytes()).public().toString()
                 val link = Invite(id, token, "منى").link()
-                until("the other machine is up", 400) {
-                    if (me.store.friends.value.none { !it.waiting } && System.currentTimeMillis() / 50 % 700 == 0L) me.addFriend(link)
-                    if (me.store.friends.value.isEmpty()) me.addFriend(link)
-                    me.store.friends.value.any { !it.waiting }
-                }
+                me.addFriend(link)
+                until("the other machine is up", 400) { me.store.friends.value.single().let { !it.waiting } }
                 me.calls.start(me.store.friends.value.single(), false)
             } else {
                 until("rings", 400) { me.calls.call.value?.ringingHere == true }
