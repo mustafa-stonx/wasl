@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>وصل</title>
+<meta property="og:title" content="وصل: مكالمات مباشرة بين موبايلاتنا">
+<meta property="og:description" content="نزّل التطبيق وافتح الدعوة">
+<style>
+:root{--bg:#f5f7f3;--ink:#13231d;--dim:#55675f;--card:#fff;--go:#0e7a5f;--on:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1613;--ink:#e6eee9;--dim:#9db0a7;--card:#17231e;--go:#35c48f;--on:#04261b}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font:1.05rem/1.7 system-ui,sans-serif;padding:24px}
+main{width:100%;max-width:400px}
+svg{width:72px;height:72px;border-radius:20px;background:#0e7a5f;display:block}
+h1{font-size:1.9rem;line-height:1.35;margin:20px 0 6px;overflow-wrap:anywhere}
+p{margin:0 0 24px;color:var(--dim)}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+li{background:var(--card);border-radius:20px;padding:18px}
+li p{margin:0 0 12px}
+a{display:block;text-align:center;padding:14px;border-radius:14px;background:var(--go);color:var(--on);font-weight:700;text-decoration:none}
+a.small{background:none;color:var(--dim);font-weight:400;padding:10px 0 0;font-size:.9rem}
+a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+<svg viewBox="22 22 64 64" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"><path d="M38 62C38 36 70 72 70 46"/></g><circle cx="38" cy="66" r="10" fill="#fff"/><circle cx="70" cy="42" r="10" fill="#fff"/></svg>
+<h1 id="title">وصل</h1>
+<p id="lead">مكالمات صوت وفيديو من موبايل لموبايل مباشرة، من غير حساب ولا رقم.</p>
+<ol>
+<li><p>لو التطبيق مش عندك، نزّله وثبّته وارجع للصفحة دي.</p>
+<a href="https://github.com/mustafa-stonx/wasl/releases/latest/download/wasl.apk">نزّل وصل لأندرويد</a>
+<a class="small" href="https://github.com/mustafa-stonx/wasl/releases/latest/download/wasl-old-phones.apk">ما اتثبتش؟ جرّب نسخة الموبايلات القديمة</a></li>
+<li id="step" hidden><p id="ask">التطبيق عندك؟ افتح الدعوة.</p><a id="open" href="#">افتح الدعوة</a></li>
+</ol>
+</main>
+<script>
+// The invite is after the #, so it stays on this phone and never reaches the site.
+const m = location.hash.slice(1).match(/^([\w-]+)\.([\w-]*)$/);
+if (m) {
+  document.getElementById('step').hidden = false;
+  document.getElementById('open').href = `intent://add/${m[0]}#Intent;scheme=wasl;package=com.stonx.wasl;end`;
+  try {
+    const name = new TextDecoder().decode(Uint8Array.from(atob(m[2].replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)));
+    if (name) document.getElementById('title').textContent = `${name} عايز يكلمك على وصل`;
+  } catch {}
+}
+</script>
+</body>
+</html>

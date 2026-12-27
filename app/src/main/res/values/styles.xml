@@ -1,0 +1,1 @@
+<resources><style name="Theme.Wasl" parent="@android:style/Theme.Material.Light.NoActionBar"><item name="android:windowBackground">@color/back</item></style><color name="back">#F5F7F3</color><color name="icon">#0E7A5F</color></resources>
