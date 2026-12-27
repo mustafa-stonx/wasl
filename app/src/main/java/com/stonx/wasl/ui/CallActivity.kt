@@ -131,6 +131,8 @@ private fun CallScreen(call: Call, calls: Calls, loud: Boolean, pickUp: Boolean,
     val seeing = call.friendCamOn && call.phase == Phase.TALKING && media != null
     Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(NightHigh, Night)))) {
         if (seeing) Picture(media!!.remote, Modifier.fillMaxSize(), mirror = false, onTop = false)
+        // The picture may be bright; the words and buttons on it stay readable.
+        if (seeing) Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0f to Color(0xB3000000), 0.25f to Color.Transparent, 0.55f to Color.Transparent, 1f to Color(0xCC000000))))
         Column(Modifier.fillMaxSize().safeDrawingPadding().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Spacer(Modifier.height(if (seeing) 0.dp else 56.dp))
             if (!seeing) { Face(call.friendId, call.name, 120.dp); Spacer(Modifier.height(20.dp)) }

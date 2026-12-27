@@ -39,6 +39,7 @@ class ScreensTest : TestPhones() {
 
             friend.calls.start(friend.store.friends.value.single(), video = true)
             until("rings") { app.calls.call.value?.ringingHere == true }
+            delay(3_000)
             picture("4-incoming")
             app.calls.accept()
             until("talking") { app.calls.call.value?.phase == Phase.TALKING }

@@ -145,9 +145,9 @@ class Calls(
         var pickUp = false
         if (session != null) {
             val crossed = current?.friendId == friend.id && !current.incoming && !current.live
-            if (!crossed) { wire.send("busy"); withTimeoutOrNull(GOODBYE_MS) { wire.conn.closed() }; return }
+            if (!crossed) { wire.send("busy"); withTimeoutOrNull(GOODBYE_MS) { wire.untilClosed() }; return }
             // We called each other at the same moment. The smaller key is the caller, on both phones.
-            if (myId() < friend.id) { wire.conn.closed(); return }
+            if (myId() < friend.id) { wire.untilClosed(); return }
             drop(session!!)
             pickUp = true
         }
@@ -259,7 +259,7 @@ class Calls(
         s.tunnel?.close()
         s.media?.close()
         scope.launch {
-            if (tell != null) withTimeoutOrNull(GOODBYE_MS) { runCatching { s.wire?.send(tell) }; s.wire?.conn?.closed() }
+            if (tell != null) withTimeoutOrNull(GOODBYE_MS) { runCatching { s.wire?.send(tell) }; s.wire?.untilClosed() }
             s.wire?.close()
             s.job?.cancel()
         }

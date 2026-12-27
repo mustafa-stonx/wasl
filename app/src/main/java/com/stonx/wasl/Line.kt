@@ -123,7 +123,7 @@ class Line(ctx: Context, val store: Store, private val scope: CoroutineScope) {
         val first = withTimeout(10_000) { wire.receive() }
         if (!store.letIn(wire.remoteId, first.text("token"), cleanName(first.getString("name")))) {
             wire.send("no")
-            withTimeoutOrNull(2_000) { wire.conn.closed() }
+            withTimeoutOrNull(2_000) { wire.untilClosed() }
             return
         }
         // They hold my invite or know me already, so if I was waiting for them, the wait is over.
@@ -131,7 +131,7 @@ class Line(ctx: Context, val store: Store, private val scope: CoroutineScope) {
         _present.update { it + wire.remoteId }
         val friend = store.friend(wire.remoteId)!!
         when (first.getString("t")) {
-            "hello" -> { wire.send("hi") { introduce(friend.copy(token = null)) }; withTimeoutOrNull(5_000) { wire.conn.closed() } }
+            "hello" -> { wire.send("hi") { introduce(friend.copy(token = null)) }; withTimeoutOrNull(5_000) { wire.untilClosed() } }
             "call" -> calls.incoming(friend, wire, first)
         }
     }

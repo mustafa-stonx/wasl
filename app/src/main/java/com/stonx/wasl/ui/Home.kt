@@ -5,7 +5,6 @@ import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
-import android.text.format.DateUtils
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -69,6 +68,9 @@ import com.google.zxing.qrcode.QRCodeWriter
 import com.stonx.wasl.Line
 import com.stonx.wasl.data.Friend
 import com.stonx.wasl.data.LastCall
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 private enum class Open { RENAME, QR, PASTE }
 
@@ -177,7 +179,7 @@ private fun FriendRow(friend: Friend, here: Boolean, remove: () -> Unit, call: (
     }
 
 private fun Friend.status(here: Boolean): String {
-    val at = if (lastCallAt == 0L) "" else DateUtils.getRelativeTimeSpanString(lastCallAt, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS)
+    val at = ago(lastCallAt)
     return when {
         waiting -> "مستني موبايله يرد"
         lastCall == LastCall.MISSED -> "مكالمة فائتة، $at"
@@ -185,6 +187,16 @@ private fun Friend.status(here: Boolean): String {
         lastCall == LastCall.OUT -> "كلمته $at"
         lastCall == LastCall.IN -> "كلمك $at"
         else -> "مش متصل دلوقتي"
+    }
+}
+
+private fun ago(time: Long): String {
+    val minutes = (System.currentTimeMillis() - time) / 60_000
+    return when {
+        minutes < 1 -> "دلوقتي"
+        minutes < 60 -> "من $minutes دقيقة"
+        minutes < 20 * 60 -> SimpleDateFormat("'الساعة' h:mm a", Locale("ar", "EG")).format(Date(time))
+        else -> SimpleDateFormat("d MMMM", Locale("ar", "EG")).format(Date(time))
     }
 }
 

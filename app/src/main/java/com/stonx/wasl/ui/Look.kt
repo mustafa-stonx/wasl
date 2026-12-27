@@ -28,12 +28,14 @@ val NightHigh = Color(0xFF1A4537)
 
 private val light = lightColorScheme(
     primary = Green, onPrimary = Color.White, primaryContainer = Color(0xFFD9EEE3), onPrimaryContainer = Color(0xFF07402F),
+    secondaryContainer = Color(0xFFD9EEE3), onSecondaryContainer = Color(0xFF07402F),
     background = Color(0xFFF5F7F3), onBackground = Color(0xFF13231D), surface = Color(0xFFF5F7F3), onSurface = Color(0xFF13231D),
     surfaceVariant = Color.White, onSurfaceVariant = Color(0xFF55675F), error = Red,
     surfaceContainerHigh = Color.White, surfaceContainerLow = Color.White,
 )
 private val dark = darkColorScheme(
     primary = Bright, onPrimary = Color(0xFF04261B), primaryContainer = Color(0xFF17473A), onPrimaryContainer = Color(0xFFC9F0DD),
+    secondaryContainer = Color(0xFF17473A), onSecondaryContainer = Color(0xFFC9F0DD),
     background = Color(0xFF0D1613), onBackground = Color(0xFFE6EEE9), surface = Color(0xFF0D1613), onSurface = Color(0xFFE6EEE9),
     surfaceVariant = Color(0xFF17231E), onSurfaceVariant = Color(0xFF9DB0A7), error = Color(0xFFFF8A7D),
     surfaceContainerHigh = Color(0xFF17231E), surfaceContainerLow = Color(0xFF17231E),

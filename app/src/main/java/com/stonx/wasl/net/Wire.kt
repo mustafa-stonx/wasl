@@ -2,6 +2,7 @@ package com.stonx.wasl.net
 
 import computer.iroh.BiStream
 import computer.iroh.Connection
+import computer.iroh.IrohException
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import org.json.JSONObject
@@ -26,6 +27,12 @@ class Wire(val conn: Connection, stream: BiStream) {
         require(size in 2..MAX) { "bad message size" }
         return JSONObject(String(input.readExact(size.toUInt())))
     }
+
+    /**
+     * Waits for the other phone to close the line. Reading keeps this object in use: a stream that
+     * nobody holds is cleaned up by the garbage collector, and the friend would see it as closed.
+     */
+    suspend fun untilClosed() { try { while (true) receive() } catch (e: IrohException) { return } }
 
     fun close() { runCatching { conn.close(0, ByteArray(0)) } }
 
