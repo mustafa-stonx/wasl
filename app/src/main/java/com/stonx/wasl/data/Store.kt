@@ -46,7 +46,7 @@ class Store(ctx: Context, file: String = "wasl") {
 
     fun friend(id: String) = _friends.value.find { it.id == id }
 
-    fun add(invite: Invite) = put(Friend(invite.id, invite.name, invite.token).let { new -> friend(new.id)?.copy(token = new.token) ?: new })
+    fun add(invite: Invite) = put(Friend(invite.id, invite.name, invite.token, Whereabouts(invite.relay, emptyList())).let { new -> friend(new.id)?.copy(token = new.token) ?: new })
 
     @Synchronized fun put(friend: Friend) {
         val known = _friends.value.any { it.id == friend.id }

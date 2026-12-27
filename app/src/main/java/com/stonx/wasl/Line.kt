@@ -64,14 +64,20 @@ class Line(ctx: Context, val store: Store, private val scope: CoroutineScope) {
 
     private suspend fun ready(): Node = withTimeout(10_000) { node.filterNotNull().first() }
 
-    fun invite() = Invite(node.value?.id ?: computer.iroh.SecretKey.fromBytes(store.secret).public().toString(), store.token.value, store.name.value)
+    fun invite() = Invite(node.value?.id ?: computer.iroh.SecretKey.fromBytes(store.secret).public().toString(), store.token.value, store.name.value, node.value?.whereabouts()?.relay)
 
     /** False when the link is not an invite, or is my own. */
     fun addFriend(text: String): Boolean {
         val invite = Invite.parse(text) ?: return false
         if (invite.id == invite().id) return false
         store.add(invite)
-        store.friend(invite.id)?.let { scope.launch { greet(it) } }
+        // Their phone may have come online this very minute, so knock a few times.
+        scope.launch {
+            repeat(8) {
+                greet(store.friend(invite.id)?.takeIf { it.waiting } ?: return@launch)
+                delay(4_000)
+            }
+        }
         return true
     }
 
@@ -101,6 +107,7 @@ class Line(ctx: Context, val store: Store, private val scope: CoroutineScope) {
             } else false
         } catch (e: Exception) {
             if (e is CancellationException && e !is TimeoutCancellationException) throw e
+            Log.i("wasl", "${friend.name} did not answer: ${e.message}")
             false
         } finally { wire?.close() }
         _present.update { if (here) it + friend.id else it - friend.id }

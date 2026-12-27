@@ -17,6 +17,8 @@ class NetTest {
         val link = invite.link()
         assertEquals(invite, Invite.parse(link))
         assertEquals(invite, Invite.parse("كلمني على وصل:\n$link\nمستنيك"))
+        val placed = invite.copy(relay = "https://euc1-1.relay.n0.iroh.link./")
+        assertEquals(placed, Invite.parse(placed.link()))
         assertEquals(invite, Invite.parse("wasl://add/" + link.substringAfter('#')))
     }
 

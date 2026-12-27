@@ -29,10 +29,18 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: apk, path: rel, retention-days: 3 }
 
-  # Two phone lines call each other on an emulator, over the real internet.
+  # Emulators call each other over the real internet: on one machine, and across two machines.
   calls:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: calls, test: CallTest }
+          - { name: screens, test: ScreensTest }
+          - { name: across-answer, test: AcrossTest answer }
+          - { name: across-call, test: AcrossTest call }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -49,10 +57,10 @@ jobs:
           arch: x86_64
           disable-animations: true
           emulator-options: -no-window -no-snapshot -no-boot-anim -gpu swiftshader_indirect -camera-back emulated -camera-front emulated
-          script: ./try/calls.sh
+          script: ./try/calls.sh ${{ matrix.test }} ${{ github.run_id }}-${{ github.run_attempt }}
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: pictures, path: out, retention-days: 3 }
+        with: { name: "try-${{ matrix.name }}", path: out, retention-days: 3 }
 
   # A new versionName on main becomes a release, only when the calls worked.
   release:

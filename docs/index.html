@@ -39,7 +39,7 @@ a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 </main>
 <script>
 // The invite is after the #, so it stays on this phone and never reaches the site.
-const m = location.hash.slice(1).match(/^([\w-]+)\.([\w-]*)$/);
+const m = location.hash.slice(1).match(/^([\w-]+)\.([\w-]*)(\.[\w-]+)?$/);
 if (m) {
   document.getElementById('step').hidden = false;
   document.getElementById('open').href = `intent://add/${m[0]}#Intent;scheme=wasl;package=com.stonx.wasl;end`;
